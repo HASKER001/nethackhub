@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: white;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Стиль Watch Dogs 2 для фоновой надписи */
+.bg-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 25vw;
+    font-weight: 900;
+    color: rgba(255, 0, 0, 0.03);
+    text-transform: uppercase;
+    letter-spacing: 2vw;
+    z-index: -1;
+    user-select: none;
+    text-shadow: 
+        0 0 10px rgba(255, 0, 0, 0.1),
+        0 0 20px rgba(255, 0, 0, 0.05),
+        0 0 30px rgba(255, 0, 0, 0.02);
+    animation: glitchEffect 10s infinite alternate;
+}
+
+/* Анимация глитча в стиле Watch Dogs */
+@keyframes glitchEffect {
+    0% {
+        opacity: 0.03;
+        transform: translate(-50%, -50%) skew(0deg, 0deg);
+    }
+    25% {
+        opacity: 0.05;
+        transform: translate(-50.5%, -50%) skew(1deg, 0deg);
+    }
+    50% {
+        opacity: 0.04;
+        transform: translate(-50%, -50.3%) skew(0deg, 1deg);
+    }
+    75% {
+        opacity: 0.06;
+        transform: translate(-49.5%, -50%) skew(-1deg, 0deg);
+    }
+    100% {
+        opacity: 0.03;
+        transform: translate(-50%, -49.7%) skew(0deg, -1deg);
+    }
+}
+
+/* Дополнительные глитч-эффекты */
+.bg-text::before,
+.bg-text::after {
+    content: 'NETHACKHUB';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
+.bg-text::before {
+    color: rgba(0, 255, 255, 0.1);
+    animation: glitch1 5s infinite alternate;
+    z-index: -2;
+}
+
+.bg-text::after {
+    color: rgba(255, 0, 255, 0.1);
+    animation: glitch2 7s infinite alternate;
+    z-index: -3;
+}
+
+@keyframes glitch1 {
+    0%, 100% { transform: translate(0); opacity: 0; }
+    5% { transform: translate(-5px, -3px); opacity: 0.3; }
+    10% { transform: translate(5px, 3px); opacity: 0; }
+}
+
+@keyframes glitch2 {
+    0%, 100% { transform: translate(0); opacity: 0; }
+    7% { transform: translate(3px, 5px); opacity: 0.3; }
+    12% { transform: translate(-3px, -5px); opacity: 0; }
+}
+
+/* Стили формы */
+center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+form {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    box-shadow: 
+        0 0 20px rgba(255, 0, 0, 0.2),
+        0 0 40px rgba(255, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.input-group {
+    margin: 20px 0;
+}
+
+#username{
+    translate: 0px -10px;
+}
+
+input {
+    width: 300px;
+    padding: 15px;
+    background: rgba(20, 20, 20, 0.8);
+    color: #00ff00;
+    border: 1px solid #ff0000;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+input::placeholder {
+    color: #666;
+}
+
+#send {
+    width: 300px;
+    padding: 15px;
+    background: linear-gradient(45deg, #ff0000, #990000);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    translate: 0px 20px;
+}
+
+#send:hover {
+    background: linear-gradient(45deg, #990000, #ff0000);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+#send:active {
+    transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .bg-text {
+        font-size: 20vw;
+    }
+    
+    form {
+        padding: 20px;
+        width: 90%;
+    }
+    
+    input, #send {
+        width: 100%;
+    }
+}
